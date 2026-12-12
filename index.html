@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Security Awareness Platform — Real-Time Risk Scoring</title>
+  <meta name="description" content="Zero-login browser platform for real-time risk scoring of phishing links, digital arrest scams, and malicious APKs. VTU Community Project aligned with PO 5, PO 6, and UN SDG 16.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Cyber Security Awareness Platform Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">CSAP <span class="brand-sub">SL. NO. 19</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <a href="#tools">Security Tools</a>
+        <a href="#threats">Threats</a>
+        <a href="#impact">Fraud Data</a>
+        <a href="#pipeline">Architecture</a>
+        <a href="#curriculum">Curriculum</a>
+        <button type="button" class="nav-btn-ghost" id="openReportModalNav">1930 Report</button>
+        <a href="#helpline" class="nav-pill">Dial 1930</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow eyebrow-red">COMMUNITY PROJECT • SYLLABUS SL. NO. 19</p>
+          <h1>Cyber Security Awareness Platform</h1>
+          <p class="hero-subtitle">
+            Real-time risk scoring for website links, suspicious images &amp; QR codes, digital arrest scams, and malicious apps — zero login, 100% browser-based.
+          </p>
+          <div class="hero-rule" aria-hidden="true"></div>
+          <p class="hero-meta">PO 5 &amp; PO 6 Aligned • UN SDG 16 • VTU Engineering Curriculum</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-jump-tab="scorer">Analyze Website Link</button>
+            <button type="button" class="btn btn-cobalt" data-jump-tab="image">Analyze Image &amp; QR</button>
+            <button type="button" class="btn btn-outline-light" id="heroQuizBtn">Accuracy Test</button>
+          </div>
+        </div>
+
+        <aside class="hero-preview-card" aria-label="Platform capabilities overview">
+          <div class="preview-header">
+            <span class="mono-label">ZERO-LOGIN BROWSER ENGINE</span>
+            <span class="status-dot">Live Client-Side</span>
+          </div>
+          <ul class="preview-metrics">
+            <li>
+              <span class="metric-value text-red">₹3,012 Cr</span>
+              <span class="metric-label">Lost across 241,537 cyber scam cases (2022–2025)</span>
+            </li>
+            <li>
+              <span class="metric-value">5 Working Tools</span>
+              <span class="metric-label">Link Scorer, Image Forensics, APK Checker, Call Verifier &amp; Quiz</span>
+            </li>
+            <li>
+              <span class="metric-value text-emerald">86% Drop</span>
+              <span class="metric-label">Case reduction via public awareness in 2025</span>
+            </li>
+          </ul>
+          <a href="#tools" class="preview-link">Scan a website link, image, QR code, or APK now →</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Working Security Toolkit (4 Interactive Tools) -->
+    <section class="section section-surface" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <h2>Interactive Threat Verification Suite</h2>
+          <span class="section-tag">LIVE WORKING TOOLS</span>
+        </div>
+
+        <!-- Tool Switcher Tabs -->
+        <div class="tool-tabs" role="tablist" aria-label="Security tools">
+          <button type="button" class="tool-tab active" role="tab" aria-selected="true" data-tab="scorer">
+            <span class="tab-num">01</span> Link &amp; Message Scorer
+          </button>
+          <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="image">
+            <span class="tab-num">02</span> Image &amp; QR Forensics
+          </button>
+          <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="apk">
+            <span class="tab-num">03</span> Malicious APK Checker
+          </button>
+          <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="arrest">
+            <span class="tab-num">04</span> Digital Arrest Call Check
+          </button>
+          <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="quiz">
+            <span class="tab-num">05</span> User Accuracy Test
+          </button>
+        </div>
+
+        <!-- TAB 1: Website Link & Message Risk Scorer -->
+        <div class="tool-panel active" id="tab-scorer" role="tabpanel">
+          <div class="analyzer-layout">
+            <div class="analyzer-intro">
+              <h3 class="accent-heading">Zero-login browser tool for instant website link &amp; message verification</h3>
+              <ul class="feature-steps">
+                <li><strong>URL Deep Scan:</strong> Punycode/IDN homoglyphs, <code>@</code> spoofing, typosquatting, IPs, redirects &amp; TLDs</li>
+                <li><strong>Pattern Scan:</strong> Rule-based keyword, agency impersonation &amp; urgency checks</li>
+                <li><strong>Clear Verdict:</strong> Risk score (0–100) with URL anatomy &amp; 1930 reporting steps</li>
+              </ul>
+
+              <div class="presets-box">
+                <p class="mono-label">QUICK TEST SAMPLES</p>
+                <div class="preset-buttons" role="group" aria-label="Sample suspicious links and messages">
+                  <button type="button" class="preset-btn active" data-sample="cbi">CBI Warrant Sample</button>
+                  <button type="button" class="preset-btn" data-sample="spoof">Homograph / '@' Spoof URL</button>
+                  <button type="button" class="preset-btn" data-sample="typosquat">Subdomain &amp; Typosquat</button>
+                  <button type="button" class="preset-btn" data-sample="apk">Malicious APK Link</button>
+                  <button type="button" class="preset-btn" data-sample="shortener">Customs Shortener Scam</button>
+                  <button type="button" class="preset-btn" data-sample="safe">Official Safe Website</button>
+                </div>
+              </div>
+
+              <div class="history-box">
+                <div class="history-header">
+                  <span class="mono-label">RECENT LOCAL SCANS</span>
+                  <button type="button" class="btn-link" id="clearHistoryBtn">Clear</button>
+                </div>
+                <ul class="history-list" id="scanHistoryList">
+                  <li class="history-empty">Click "Save Scan" to store checks in browser memory.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="analyzer-card">
+              <form id="analyzerForm" novalidate>
+                <label for="threatInput" class="mono-label">PASTE SUSPICIOUS MESSAGE, URL, OR APK LINK</label>
+                <textarea
+                  id="threatInput"
+                  rows="4"
+                  placeholder="Paste SMS, WhatsApp forward, video-call threat, or URL to analyze..."
+                  spellcheck="false"
+                >"CBI Warrant Notice: Verify account at http://sbi-kyc-alert.xyz immediately"</textarea>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-cobalt">Analyze Risk Score</button>
+                  <button type="button" id="saveScanBtn" class="btn btn-ghost">Save Scan</button>
+                  <button type="button" id="clearInputBtn" class="btn btn-ghost">Clear</button>
+                  <span class="privacy-note">100% client-side</span>
+                </div>
+              </form>
+
+              <div class="pipeline-strip" aria-label="Execution Pipeline Status">
+                <div class="pipe-step active" id="pipeStep1"><span>01</span> URL Inspection (<b id="urlSubScore">40</b>)</div>
+                <div class="pipe-arrow" aria-hidden="true">→</div>
+                <div class="pipe-step active" id="pipeStep2"><span>02</span> Keyword Weighting (<b id="kwSubScore">52</b>)</div>
+                <div class="pipe-arrow" aria-hidden="true">→</div>
+                <div class="pipe-step active" id="pipeStep3"><span>03</span> Classification</div>
+              </div>
+
+              <div class="result-panel" id="resultPanel" aria-live="polite">
+                <div class="result-top">
+                  <div>
+                    <span class="mono-label">THREAT RISK SCORE</span>
+                    <div class="verdict-row">
+                      <span class="verdict-badge badge-high" id="verdictBadge">HIGH RISK ALERT</span>
+                      <span class="verdict-summary" id="verdictSummary">Strong phishing, impersonation, or malicious APK indicators detected.</span>
+                    </div>
+                  </div>
+                  <div class="score-readout score-high" id="scoreReadout">92 / 100</div>
+                </div>
+
+                <div class="score-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" id="scoreProgress">
+                  <div class="score-bar-fill fill-high" id="scoreBarFill" style="width: 92%"></div>
+                </div>
+
+                <div class="flags-section">
+                  <span class="mono-label">DETECTED FLAGS</span>
+                  <div class="flags-list" id="flagsList"></div>
+                </div>
+
+                <div class="url-anatomy-section" id="urlAnatomySection">
+                  <span class="mono-label">URL ANATOMY DISSECTION</span>
+                  <div class="url-anatomy-list" id="urlAnatomyList"></div>
+                </div>
+
+                <div class="highlighted-preview">
+                  <span class="mono-label">TOKEN INSPECTION</span>
+                  <p id="highlightedText" class="token-box"></p>
+                </div>
+
+                <div class="action-guidance">
+                  <div class="guidance-header">
+                    <strong>Recommended Action</strong>
+                    <div class="guidance-actions">
+                      <button type="button" id="copyReportBtn" class="btn-link">Copy Summary</button>
+                      <button type="button" id="openReportFromScanBtn" class="btn-link text-red">Build 1930 Report</button>
+                    </div>
+                  </div>
+                  <ol id="guidanceSteps" class="guidance-list"></ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Image & QR Forensics Risk Analyzer -->
+        <div class="tool-panel" id="tab-image" role="tabpanel" hidden>
+          <div class="analyzer-layout">
+            <div class="analyzer-intro">
+              <h3 class="accent-heading">Client-Side Image, Screenshot &amp; QR Risk Analyzer</h3>
+              <ul class="feature-steps">
+                <li><strong>Binary &amp; Polyglot Scan:</strong> Magic-byte verification, MIME spoofing, hidden ZIP/APK payloads &amp; SVG scripts</li>
+                <li><strong>Metadata &amp; QR Scan:</strong> EXIF/PNG chunk inspection, GPS leak detection, QR finder &amp; embedded URL extraction</li>
+                <li><strong>Visual Forensics (ELA):</strong> Error Level Analysis heatmap to spot edited receipts or forged arrest warrants</li>
+              </ul>
+
+              <div class="presets-box">
+                <p class="mono-label">SYNTHESIZE &amp; TEST THREAT IMAGES</p>
+                <div class="preset-buttons" role="group" aria-label="Sample threat images">
+                  <button type="button" class="img-preset-btn active" data-img-sample="fake_warrant">Fake CBI Warrant PNG</button>
+                  <button type="button" class="img-preset-btn" data-img-sample="malicious_qr">QR Cashback Scam</button>
+                  <button type="button" class="img-preset-btn" data-img-sample="svg_xss">SVG XSS Phish</button>
+                  <button type="button" class="img-preset-btn" data-img-sample="polyglot_apk">Polyglot PNG + APK</button>
+                  <button type="button" class="img-preset-btn" data-img-sample="safe_advisory">Official Safe Graphic</button>
+                </div>
+              </div>
+
+              <div class="presets-box">
+                <div class="history-header">
+                  <label for="imageObservedText" class="mono-label">EXTRACTED / VISIBLE TEXT IN IMAGE (OPTIONAL)</label>
+                  <button type="button" class="btn-link" id="runOcrBtn">Run Browser OCR</button>
+                </div>
+                <textarea
+                  id="imageObservedText"
+                  rows="3"
+                  class="text-input image-text-input"
+                  placeholder="Optional: Type, paste, or run OCR to extract text/links shown inside a screenshot..."
+                  spellcheck="false"
+                ></textarea>
+                <p class="ocr-status" id="ocrStatusNote">Cross-checks visible text, QR payloads, and metadata against the URL &amp; scam engine.</p>
+              </div>
+            </div>
+
+            <div class="analyzer-card">
+              <div class="dropzone" id="imageDropzone" tabindex="0" role="button" aria-label="Upload or drop an image to analyze">
+                <input type="file" id="imageFileInput" accept="image/*,.svg,.png,.jpg,.jpeg,.webp,.gif,.bmp" hidden>
+                <div class="dropzone-content">
+                  <span class="dropzone-badge">PNG • JPG • WEBP • GIF • SVG</span>
+                  <p class="dropzone-title">Drop an image here, click to upload, or press <kbd>Ctrl+V</kbd> to paste</p>
+                  <p class="dropzone-sub">100% local in-browser binary, metadata, QR &amp; ELA inspection — images never leave your device</p>
+                </div>
+              </div>
+
+              <div class="image-preview-strip" id="imagePreviewStrip" hidden>
+                <div class="preview-header-bar">
+                  <span class="mono-label" id="imgMetaSummary">FILE SIGNATURE</span>
+                  <div class="preview-mode-btns" role="group" aria-label="Image view mode">
+                    <button type="button" class="mode-btn active" id="viewOriginalBtn">Original</button>
+                    <button type="button" class="mode-btn" id="viewElaBtn">ELA Tampering Map</button>
+                  </div>
+                </div>
+                <div class="preview-stage">
+                  <img id="imagePreviewEl" alt="Uploaded image preview">
+                  <canvas id="imageElaCanvas" hidden></canvas>
+                </div>
+                <p class="ela-caption" id="elaCaption">Showing original image preview. Switch to ELA Tampering Map to inspect recompression anomalies.</p>
+              </div>
+
+              <div class="result-panel" id="imageResultPanel" aria-live="polite" style="margin-top: 1.15rem;">
+                <div class="result-top">
+                  <div>
+                    <span class="mono-label">IMAGE THREAT RISK SCORE</span>
+                    <div class="verdict-row">
+                      <span class="verdict-badge badge-low" id="imgBadge">READY</span>
+                      <span class="verdict-summary" id="imgSummary">Upload an image or click a sample threat image to run 5-layer forensics.</span>
+                    </div>
+                  </div>
+                  <div class="score-readout score-low" id="imgScoreReadout">0 / 100</div>
+                </div>
+
+                <div class="score-bar-track">
+                  <div class="score-bar-fill fill-low" id="imgBarFill" style="width: 0%"></div>
+                </div>
+
+                <div class="sig-grid" id="imgSignatureGrid"></div>
+
+                <div class="flags-section">
+                  <span class="mono-label">DETECTED IMAGE &amp; CONTENT FLAGS</span>
+                  <div class="flags-list" id="imgFlagsList"></div>
+                </div>
+
+                <div class="url-anatomy-section" id="imgUrlsSection" hidden>
+                  <span class="mono-label">EXTRACTED QR / METADATA / SVG LINKS</span>
+                  <div class="url-anatomy-list" id="imgUrlsList"></div>
+                </div>
+
+                <div class="url-anatomy-section" id="imgMetadataSection" hidden>
+                  <span class="mono-label">EXIF / PNG CHUNK / TRAILING METADATA</span>
+                  <div class="url-anatomy-list" id="imgMetadataList"></div>
+                </div>
+
+                <div class="action-guidance">
+                  <div class="guidance-header">
+                    <strong>Recommended Action</strong>
+                    <div class="guidance-actions">
+                      <button type="button" id="copyImageReportBtn" class="btn-link">Copy Image Summary</button>
+                      <button type="button" id="openReportFromImageBtn" class="btn-link text-red">Build 1930 Report</button>
+                    </div>
+                  </div>
+                  <ol id="imgGuidanceList" class="guidance-list"></ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Malicious APK & Permission Checker -->
+        <div class="tool-panel" id="tab-apk" role="tabpanel" hidden>
+          <div class="analyzer-layout">
+            <div class="analyzer-intro">
+              <h3 class="accent-heading">Android APK &amp; OTP-Theft Permission Checker</h3>
+              <p class="intro-copy">
+                Scammers distribute trojanized <code>.apk</code> files over WhatsApp disguised as bank KYC updates, RTO e-Challans, or PM Kisan schemes to steal OTPs and hijack your screen.
+              </p>
+              <div class="presets-box">
+                <p class="mono-label">LOAD SAMPLE APK PROFILE</p>
+                <div class="preset-buttons">
+                  <button type="button" class="apk-preset-btn active" data-apk-sample="sbi">SBI_KYC_Update.apk</button>
+                  <button type="button" class="apk-preset-btn" data-apk-sample="challan">eChallan_Pay_v2.apk</button>
+                  <button type="button" class="apk-preset-btn" data-apk-sample="clean">Clean Utility Check</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="analyzer-card">
+              <div class="apk-form">
+                <label for="apkNameInput" class="mono-label">APK FILENAME OR APP LABEL</label>
+                <input type="text" id="apkNameInput" class="text-input" value="SBI_KYC_Update.apk" placeholder="e.g., RBI_Verify_v2.apk">
+
+                <label class="checkbox-card sideload-toggle">
+                  <input type="checkbox" id="apkSideloaded" checked>
+                  <span>Received via WhatsApp, Telegram, or SMS link (outside Google Play Store)</span>
+                </label>
+
+                <span class="mono-label" style="margin-top: 1rem;">PERMISSIONS REQUESTED BY THE APP</span>
+                <div class="perm-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="apkPerm" value="RECEIVE_SMS" checked>
+                    <span><strong>RECEIVE_SMS</strong> — Intercept incoming OTPs</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="apkPerm" value="READ_SMS" checked>
+                    <span><strong>READ_SMS</strong> — Read bank SMS history</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="apkPerm" value="BIND_ACCESSIBILITY_SERVICE" checked>
+                    <span><strong>Accessibility</strong> — Full screen/tap control</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="apkPerm" value="REQUEST_INSTALL_PACKAGES">
+                    <span><strong>Install Packages</strong> — Drop hidden apps</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="apkPerm" value="SYSTEM_ALERT_WINDOW">
+                    <span><strong>Screen Overlay</strong> — Spoof bank login UI</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="apkPerm" value="CALL_PHONE">
+                    <span><strong>Call / Forward</strong> — Divert verification calls</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="result-panel" id="apkResultPanel" aria-live="polite" style="margin-top: 1.25rem;">
+                <div class="result-top">
+                  <div>
+                    <span class="mono-label">APK TROJAN RISK SCORE</span>
+                    <div class="verdict-row">
+                      <span class="verdict-badge badge-high" id="apkBadge">TROJAN / OTP RISK</span>
+                      <span class="verdict-summary" id="apkSummary"></span>
+                    </div>
+                  </div>
+                  <div class="score-readout score-high" id="apkScoreReadout">100 / 100</div>
+                </div>
+                <div class="score-bar-track">
+                  <div class="score-bar-fill fill-high" id="apkBarFill" style="width: 100%"></div>
+                </div>
+                <div class="flags-section">
+                  <span class="mono-label">RISK FINDINGS</span>
+                  <ul id="apkFindingsList" class="guidance-list"></ul>
+                </div>
+                <div class="action-guidance">
+                  <strong>Protection Steps</strong>
+                  <ol id="apkGuidanceList" class="guidance-list"></ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Digital Arrest Call Verification -->
+        <div class="tool-panel" id="tab-arrest" role="tabpanel" hidden>
+          <div class="analyzer-layout">
+            <div class="analyzer-intro">
+              <h3 class="accent-heading">Live Video-Call "Digital Arrest" Verifier</h3>
+              <p class="intro-copy">
+                If someone is currently pressuring you or a family member on WhatsApp/Skype claiming a parcel seizure, money laundering warrant, or "digital arrest", check every behavior happening on the call right now.
+              </p>
+              <div class="emergency-fact-box">
+                <strong>Legal Fact (MHA / I4C):</strong>
+                <p>No Indian police station, CBI, ED, Customs, or Court conducts arrests or financial verification over video calls.</p>
+              </div>
+            </div>
+
+            <div class="analyzer-card">
+              <span class="mono-label">CHECK WHAT THE CALLER IS DOING</span>
+              <div class="arrest-checks">
+                <label class="checkbox-card">
+                  <input type="checkbox" class="arrest-check" data-key="videoAgency" checked>
+                  <span>Caller claims to be CBI, Police, Customs, TRAI, or NCB on a video call</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" class="arrest-check" data-key="fakeWarrant" checked>
+                  <span>Sent a "Warrant", "FIR", or official badge photo via WhatsApp/Skype</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" class="arrest-check" data-key="stayOnCall">
+                  <span>Ordered you to stay on camera, lock the door, and tell no family members</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" class="arrest-check" data-key="moneyDemand">
+                  <span>Asked you to transfer money to an "RBI / Court verification account"</span>
+                </label>
+                <label class="checkbox-card">
+                  <input type="checkbox" class="arrest-check" data-key="urgencyFear">
+                  <span>Threatened immediate arrest or Aadhaar/bank freeze within hours</span>
+                </label>
+              </div>
+
+              <div class="result-panel" id="arrestResultPanel" style="margin-top: 1.25rem;" aria-live="polite">
+                <span class="verdict-badge badge-high" id="arrestBadge">CONFIRMED DIGITAL ARREST SCAM</span>
+                <h3 class="arrest-headline text-red" id="arrestHeadline">HANG UP IMMEDIATELY — THIS IS A SCAM</h3>
+                <p id="arrestSummary" class="verdict-summary" style="margin: 0.4rem 0 1rem;"></p>
+                <div class="action-guidance">
+                  <strong>Immediate Steps</strong>
+                  <ol id="arrestActionsList" class="guidance-list"></ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: User Accuracy Test (Spot-the-Scam Quiz) -->
+        <div class="tool-panel" id="tab-quiz" role="tabpanel" hidden>
+          <div class="quiz-card">
+            <div class="quiz-top">
+              <div>
+                <span class="mono-label">USER ACCURACY TEST (WEEKS 9–11 PROTOTYPE METRIC)</span>
+                <h3>Can You Spot the Cyber Scam?</h3>
+              </div>
+              <div class="quiz-stats">
+                <span id="quizProgressLabel">Question 1 of 5</span>
+                <strong id="quizScoreLabel">Score: 0 / 0</strong>
+              </div>
+            </div>
+
+            <div class="quiz-body" id="quizBody">
+              <div class="quiz-scenario-box" id="quizScenario"></div>
+              <div class="quiz-options" id="quizOptions">
+                <button type="button" class="btn btn-danger quiz-choice" data-choice="scam">Report as Scam / High Risk</button>
+                <button type="button" class="btn btn-cobalt quiz-choice" data-choice="safe">Legitimate / Safe</button>
+              </div>
+              <div class="quiz-feedback" id="quizFeedback" hidden>
+                <p id="quizFeedbackText"></p>
+                <button type="button" class="btn btn-cobalt" id="quizNextBtn">Next Scenario →</button>
+              </div>
+            </div>
+
+            <div class="quiz-complete" id="quizComplete" hidden>
+              <div class="big-stat" id="quizFinalPercent" style="font-size: 3.2rem;">100%</div>
+              <p id="quizFinalMessage" class="big-stat-desc"></p>
+              <button type="button" class="btn btn-cobalt" id="quizRestartBtn">Retake Accuracy Test</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Rising Digital Fraud Losses -->
+    <section class="section section-light" id="problem">
+      <div class="container">
+        <div class="section-header">
+          <h2>Rising Digital Fraud Losses</h2>
+          <span class="section-tag">PROBLEM CONTEXT</span>
+        </div>
+
+        <div class="problem-spotlight">
+          <div class="big-stat" aria-label="3,012 Crore Rupees lost">₹3,012 Cr</div>
+          <p class="big-stat-desc">
+            Lost across <strong>241,537</strong> digital arrest and cyber scam cases in India (2022–2025)
+          </p>
+          <p class="source-note">Source: Indian Cyber Crime Coordination Centre (I4C) &amp; ORF Report</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Primary Cyber Threats Targeted -->
+    <section class="section section-surface" id="threats">
+      <div class="container">
+        <div class="section-header">
+          <h2>Primary Cyber Threats Targeted</h2>
+          <span class="section-tag">THREAT SCOPE</span>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="threat-card">
+            <div class="threat-icon icon-blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                <line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
+            </div>
+            <h3>Phishing Links</h3>
+            <p>Deceptive URLs mimicking trusted banks.</p>
+            <div class="threat-details">
+              <span class="detail-label">Common Red Flags</span>
+              <ul>
+                <li>Lookalike domains (e.g., <code>sbi-kyc-alert.xyz</code>)</li>
+                <li>Raw IP addresses or shortened links in bank SMS</li>
+                <li>Urgent "account blocked" or "KYC expiring" triggers</li>
+              </ul>
+              <button type="button" class="card-action-btn" data-jump-tab="scorer">Test Link in Scorer →</button>
+            </div>
+          </article>
+
+          <article class="threat-card">
+            <div class="threat-icon icon-red" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </div>
+            <h3>Digital Arrest Scams</h3>
+            <p>Fake police coercion over video calls.</p>
+            <div class="threat-details">
+              <span class="detail-label">Common Red Flags</span>
+              <ul>
+                <li>Impersonation of CBI, Customs, TRAI, or NCB officers</li>
+                <li>Fake arrest warrants sent on WhatsApp or Skype</li>
+                <li>Demands to stay on video call and transfer "verification funds"</li>
+              </ul>
+              <button type="button" class="card-action-btn" data-jump-tab="arrest">Verify Video Call Now →</button>
+            </div>
+          </article>
+
+          <article class="threat-card">
+            <div class="threat-icon icon-blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </div>
+            <h3>Malicious APKs</h3>
+            <p>Trojanized apps stealing OTP permissions.</p>
+            <div class="threat-details">
+              <span class="detail-label">Common Red Flags</span>
+              <ul>
+                <li><code>.apk</code> files shared via WhatsApp for "e-Challan" or "KYC"</li>
+                <li>Requests for SMS, Accessibility, and Call forwarding access</li>
+                <li>Bypasses official Google Play Protect verification</li>
+              </ul>
+              <button type="button" class="card-action-btn" data-jump-tab="apk">Check APK Permissions →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Heuristic Risk-Scoring Pipeline -->
+    <section class="section section-light" id="pipeline">
+      <div class="container">
+        <div class="section-header">
+          <h2>Heuristic Risk-Scoring Pipeline</h2>
+          <span class="section-tag">SYSTEM ARCHITECTURE</span>
+        </div>
+
+        <div class="pipeline-cards">
+          <div class="arch-card">
+            <span class="step-label step-blue">STEP 01</span>
+            <h3>URL Inspection</h3>
+            <p>Flags IP links, shorteners, and lookalike domains.</p>
+          </div>
+          <div class="arch-connector" aria-hidden="true">→</div>
+          <div class="arch-card">
+            <span class="step-label step-blue">STEP 02</span>
+            <h3>Keyword Weighting</h3>
+            <p>Detects CBI, customs, KYC, and arrest terms.</p>
+          </div>
+          <div class="arch-connector" aria-hidden="true">→</div>
+          <div class="arch-card">
+            <span class="step-label step-red">STEP 03</span>
+            <h3>Threat Classification</h3>
+            <p>Outputs Low, Medium, or High risk alert.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Digital Arrest Financial Losses (MHA Data) -->
+    <section class="section section-surface" id="impact">
+      <div class="container">
+        <div class="section-header">
+          <h2>Digital Arrest Financial Losses</h2>
+          <span class="section-tag">MHA DATA (2022–2024)</span>
+        </div>
+
+        <div class="chart-card">
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-year">2022 (39,925 Cases)</span>
+              <span class="bar-amount text-cobalt">₹91 Cr</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill fill-cobalt" style="width: 5.5%"></div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-year">2023 (60,676 Cases)</span>
+              <span class="bar-amount text-cobalt">₹339 Cr</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill fill-cobalt" style="width: 17.7%"></div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-year">2024 (1,23,672 Cases — 465% Loss Surge)</span>
+              <span class="bar-amount text-red">₹1,918 Cr</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill fill-red" style="width: 94%"></div>
+            </div>
+          </div>
+
+          <div class="takeaway-banner">
+            <strong>Key Takeaway:</strong> Targeted public awareness campaigns drove an <strong>86% drop</strong> in cases during 2025.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slides 4, 8, 9: Curriculum, 15-Week Plan & Assessment -->
+    <section class="section section-light" id="curriculum">
+      <div class="container">
+        <div class="section-header">
+          <h2>Curriculum &amp; SDG Alignment</h2>
+          <span class="section-tag">SYLLABUS MAPPING</span>
+        </div>
+
+        <div class="alignment-grid">
+          <div class="alignment-item">
+            <div class="alignment-code text-cobalt">PO 5</div>
+            <div class="alignment-underline bg-red"></div>
+            <h3>Modern Tool Usage</h3>
+            <p>Web-based URL and keyword risk analyzer</p>
+          </div>
+
+          <div class="alignment-item">
+            <div class="alignment-code text-cobalt">PO 6</div>
+            <div class="alignment-underline bg-red"></div>
+            <h3>Engineer &amp; Society</h3>
+            <p>Protecting citizens from financial cyber fraud</p>
+          </div>
+
+          <div class="alignment-item">
+            <div class="alignment-code text-red">SDG 16</div>
+            <div class="alignment-underline bg-cobalt"></div>
+            <h3>Strong Institutions</h3>
+            <p>Promoting safe digital governance and trust</p>
+          </div>
+        </div>
+
+        <div class="section-header sub-section-header">
+          <h2>15-Week Teaching Learning Plan</h2>
+          <span class="section-tag">EXECUTION SCHEDULE</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Timeline</th>
+                <th>Project Phase</th>
+                <th>Output &amp; Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="week-cell text-cobalt">Weeks 1–4</td>
+                <td><strong>Problem &amp; Survey</strong></td>
+                <td>Community scam survey &amp; approved problem statement</td>
+              </tr>
+              <tr>
+                <td class="week-cell text-cobalt">Weeks 5–8</td>
+                <td><strong>Baseline &amp; Design</strong></td>
+                <td>Phishing pattern catalog &amp; rule-engine logic</td>
+              </tr>
+              <tr>
+                <td class="week-cell text-cobalt">Weeks 9–11</td>
+                <td><strong>Prototype &amp; Testing</strong></td>
+                <td>Working web risk-scorer &amp; user accuracy test</td>
+              </tr>
+              <tr>
+                <td class="week-cell text-red">Weeks 12–15</td>
+                <td><strong>Field Demo &amp; Viva</strong></td>
+                <td>Awareness drive photos, final report &amp; SEE viva</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-header sub-section-header">
+          <h2>Assessment &amp; Rubric Framework</h2>
+          <span class="section-tag">EVALUATION WEIGHTAGE</span>
+        </div>
+
+        <div class="rubric-grid">
+          <div class="rubric-card">
+            <span class="rubric-eyebrow text-cobalt">INTERNAL EVALUATION (50%)</span>
+            <h3>CIE — 50 Marks</h3>
+            <dl class="rubric-list">
+              <div>
+                <dt>Committee:</dt>
+                <dd>HoD nominee, project guide, and senior faculty</dd>
+              </div>
+              <div>
+                <dt>Pass Minimum:</dt>
+                <dd>20 out of 50 marks for SEE eligibility</dd>
+              </div>
+              <div>
+                <dt>Rubric Focus:</dt>
+                <dd>Survey depth, prototype build, and demo</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="rubric-card">
+            <span class="rubric-eyebrow text-red">UNIVERSITY EVALUATION (50%)</span>
+            <h3>SEE — 100 Marks Scaled</h3>
+            <dl class="rubric-list">
+              <div>
+                <dt>Committee:</dt>
+                <dd>Guide, internal, and external department faculty</dd>
+              </div>
+              <div>
+                <dt>Pass Minimum:</dt>
+                <dd>35 out of 100 marks (40% combined)</dd>
+              </div>
+              <div>
+                <dt>Rubric Focus:</dt>
+                <dd>NBA outcomes, final report, and viva</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10: Closing Helpline CTA -->
+    <section class="closing-section" id="helpline">
+      <div class="container closing-inner">
+        <p class="eyebrow eyebrow-red">NATIONAL CYBERCRIME HELPLINE • DIAL 1930</p>
+        <h2>Verify Before You Trust</h2>
+        <p class="closing-subtitle">
+          Empowering communities to detect phishing, digital arrest scams, and malicious apps in seconds.
+        </p>
+        <div class="closing-rule" aria-hidden="true"></div>
+        <div class="helpline-actions">
+          <button type="button" class="btn btn-danger" id="openReportModalFooter">Generate 1930 Incident Report</button>
+          <a href="tel:1930" class="btn btn-outline-light">Call Helpline 1930</a>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            cybercrime.gov.in
+          </a>
+        </div>
+        <p class="closing-footer-note">Community Project Prototype • VTU Engineering Curriculum • Open for Demo &amp; Viva</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 1930 Incident Report Builder Modal -->
+  <div class="modal-backdrop" id="reportModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label">I4C / 1930 EVIDENCE HELPER</span>
+          <h3 id="reportModalTitle">Cybercrime Incident Report Builder</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeReportModal" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div>
+            <label for="repCategory" class="mono-label">INCIDENT CATEGORY</label>
+            <select id="repCategory" class="text-input">
+              <option value="Phishing / Fraudulent Link">Phishing / Fraudulent Link</option>
+              <option value="Digital Arrest / Video Call Coercion">Digital Arrest / Video Call Coercion</option>
+              <option value="Malicious APK / OTP Theft">Malicious APK / OTP Theft</option>
+            </select>
+          </div>
+          <div>
+            <label for="repCaller" class="mono-label">SCAMMER PHONE / HANDLE</label>
+            <input type="text" id="repCaller" class="text-input" placeholder="+91-XXXXXXXXXX or WhatsApp ID">
+          </div>
+          <div>
+            <label for="repAmount" class="mono-label">AMOUNT AT RISK (₹)</label>
+            <input type="text" id="repAmount" class="text-input" placeholder="e.g., 0 (Attempted) or ₹25,000">
+          </div>
+          <div>
+            <label for="repBank" class="mono-label">BANK / UPI REFERENCE (IF ANY)</label>
+            <input type="text" id="repBank" class="text-input" placeholder="Transaction / UTR ID">
+          </div>
+        </div>
+
+        <label for="repPreview" class="mono-label" style="margin-top: 1rem;">GENERATED REPORT SUMMARY</label>
+        <textarea id="repPreview" rows="7" class="token-box report-textarea" readonly></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cobalt" id="copyModalReportBtn">Copy Report Text</button>
+        <button type="button" class="btn btn-ghost" id="downloadReportBtn">Download .txt</button>
+        <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="btn btn-danger">Open cybercrime.gov.in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastNotice" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" async></script>
+  <script src="analyzer.js"></script>
+  <script src="image-analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
